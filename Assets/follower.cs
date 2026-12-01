@@ -1,4 +1,3 @@
-using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -12,34 +11,30 @@ public class follower : MonoBehaviour
 
     private float yaw;
     private float pitch;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
     private void LateUpdate()
     {
-        if (target == null){return;}
-        
+        if (target == null)
+            return;
 
-   
         Quaternion orbitRotation = Quaternion.Euler(pitch, yaw, 0f);
-        transform.position = target.position + offset;
-        transform.rotation = orbitRotation;
+        transform.position = target.position + orbitRotation * offset;
+        transform.LookAt(target.position);
+        Vector3 angles = target.eulerAngles;
+        angles.y = transform.eulerAngles.y;
+        target.eulerAngles = angles;
+        
     }
 
-    // Update is called once per frame
     void Update()
     {
-                if (Mouse.current == null){return;}
-            
+        if (Mouse.current == null)
+            return;
 
         Vector2 mouseDelta = Mouse.current.delta.ReadValue();
 
-        // Mouse movement changes the X and Y parts of the offset.
         yaw += mouseDelta.x * mouseSensitivity;
         pitch -= mouseDelta.y * mouseSensitivity;
-        pitch = Mathf.Clamp(pitch, -30f, 70f);
+        pitch = Mathf.Clamp(pitch, -30f, 40f);
+        //Debug.Log(pitch);
     }
 }

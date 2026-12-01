@@ -18,21 +18,23 @@ public class balls : MonoBehaviour
 
     void FixedUpdate()
     {
+
+        
         if (Keyboard.current != null && Keyboard.current.wKey.isPressed)
         {
-            rb.MovePosition(rb.position + Vector3.forward * moveSpeed * Time.fixedDeltaTime);
+            rb.MovePosition( transform.position +transform.forward * moveSpeed * Time.fixedDeltaTime);
         }
                 if (Keyboard.current != null && Keyboard.current.sKey.isPressed)
         {
-            rb.MovePosition(rb.position + -Vector3.forward * moveSpeed * Time.fixedDeltaTime);
+            rb.MovePosition(transform.position -transform.forward* moveSpeed * Time.fixedDeltaTime);
         }
                 if (Keyboard.current != null && Keyboard.current.aKey.isPressed)
         {
-            rb.MovePosition(rb.position + Quaternion.AngleAxis(-90f, Vector3.up) * Vector3.forward * moveSpeed * Time.fixedDeltaTime);
+            rb.MovePosition(transform.position + Quaternion.AngleAxis(-90f, Vector3.up) * transform.forward * moveSpeed * Time.fixedDeltaTime);
         }
                 if (Keyboard.current != null && Keyboard.current.dKey.isPressed)
         {
-            rb.MovePosition(rb.position + Quaternion.AngleAxis(90f, Vector3.up) *  Vector3.forward * moveSpeed * Time.fixedDeltaTime);
+            rb.MovePosition(transform.position+ Quaternion.AngleAxis(90f, Vector3.up) *  transform.forward * moveSpeed * Time.fixedDeltaTime);
         }
 
 
@@ -45,7 +47,7 @@ public class balls : MonoBehaviour
         {
 
             Vector3 startPoint = transform.position;
-            Vector3 endPoint = startPoint + Vector3.down * 1.1f;
+            Vector3 endPoint = startPoint + Vector3.down * 2f;
             Debug.DrawLine(startPoint, endPoint, Color.red);
             if(Physics.Linecast(startPoint, endPoint, out RaycastHit hit))
                 {
